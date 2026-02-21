@@ -1,0 +1,130 @@
+import { Routes, Route, NavLink } from "react-router-dom";
+import Home from "./pages/Home.jsx";
+import Menu from "./pages/Menu.jsx";
+import Reservation from "./pages/Reservation.jsx";
+import Career from "./pages/Career.jsx";
+import Contact from "./pages/Contact.jsx";
+
+const colors = {
+  anthracite: "rgb(25,25,25)",
+  wood: "#A68064",
+  red: "#8B0000",
+  cream: "#F8F6F1",
+};
+
+function LinkItem({ to, children }) {
+  return (
+    <NavLink
+      to={to}
+      style={({ isActive }) => ({
+        padding: "10px 14px",
+        borderRadius: 999,
+        fontSize: 14,
+        textDecoration: "none",
+        display: "inline-block",
+        color: isActive ? colors.cream : "rgba(255,255,255,.78)",
+        background: isActive ? "rgba(255,255,255,.10)" : "transparent",
+        border: "1px solid rgba(255,255,255,.12)",
+        transition: "transform .12s ease, background .12s ease, color .12s ease",
+        whiteSpace: "nowrap",
+      })}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = "rgba(255,255,255,.08)";
+        e.currentTarget.style.transform = "translateY(-1px)";
+      }}
+      onMouseLeave={(e) => {
+        // NavLink active durumunu bozmamak için inline reset yerine sadece transform resetliyoruz
+        e.currentTarget.style.transform = "translateY(0px)";
+      }}
+    >
+      {children}
+    </NavLink>
+  );
+}
+
+function Brand() {
+  return (
+    <NavLink
+      to="/"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        textDecoration: "none",
+        gap: 12,
+        minWidth: 180,
+      }}
+      aria-label="SUSHISEL Ana Sayfa"
+    >
+      <img
+        src="/photos/logo.jpeg"
+        alt="SUSHISEL"
+        style={{
+          height: 44,
+          width: 170,
+          objectFit: "contain",
+          display: "block",
+          background: colors.cream,
+          borderRadius: 12,
+          padding: 6,
+          border: "1px solid rgba(255,255,255,.12)",
+          boxShadow: "0 10px 24px rgba(0,0,0,.20)",
+        }}
+      />
+    </NavLink>
+  );
+}
+
+export default function App() {
+  return (
+    <div style={{ minHeight: "100vh", background: colors.anthracite, color: "white" }}>
+      <div style={{ width: "100%", margin: 0, padding: 0 }}>
+        {/* NAVBAR */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            padding: "10px 0",
+            borderBottom: "1px solid rgba(255,255,255,.10)",
+          }}
+        >
+          <Brand />
+
+          <div
+            style={{
+              marginLeft: "auto",
+              display: "flex",
+              gap: 8,
+              flexWrap: "wrap",
+              justifyContent: "flex-end",
+            }}
+          >
+            <LinkItem to="/">Anasayfa</LinkItem>
+            <a href="https://suitable.live/intent/GF39zMRmOv6Xs1wP65CA" target="_blank" rel="noreferrer">Menü</a>
+            <LinkItem to="/reservation">Rezervasyon</LinkItem>
+            <LinkItem to="/career">Kariyer</LinkItem>
+            <LinkItem to="/contact">İletişim</LinkItem>
+          </div>
+        </div>
+
+        {/* PAGE */}
+        <div style={{ paddingTop: 12 }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/reservation" element={<Reservation />} />
+            <Route path="/career" element={<Career />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+

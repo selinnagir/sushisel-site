@@ -1,0 +1,65 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Linkler kalsın */
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* EN KRİTİK DÜZELTME:
+   - body flex + center OLMAYACAK
+   - margin/padding 0
+   - sayfa full yükseklik */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: block; /* flex değil */
+}
+
+/* kutu hesapları düzgün olsun */
+* {
+  box-sizing: border-box;
+}
+
+/* başlık vs kalsın */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* buton defaultları kalsın (istersen sonra tasarıma göre değişir) */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+/* Vite default “light/dark scheme” kısmını kaldırdım:
+   çünkü root’a background-color basıp “düz zemin” hissi verebiliyor.
+   Arka planı artık sayfalar (Reservation gibi) yönetecek. */
+a, a:visited { color: inherit; text-decoration: none; }
+a:hover { text-decoration: none; }
